@@ -1,0 +1,4 @@
+
+*.tar
+/kubectl
+/microservices-demo-temp/

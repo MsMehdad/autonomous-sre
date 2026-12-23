@@ -1,0 +1,24 @@
+image:
+  registry: mirror.gcr.io
+  tag: 13.4.0-distroless
+
+persistence:
+  enabled: true
+  size: 2Gi
+
+deploymentStrategy:
+  type: Recreate
+
+datasources:
+  datasources.yaml:
+    apiVersion: 1
+    datasources:
+      - name: Prometheus
+        type: prometheus
+        url: http://prometheus-server.monitoring.svc.cluster.local
+        access: proxy
+        isDefault: true
+      - name: Loki
+        type: loki
+        url: http://loki.monitoring.svc.cluster.local:3100
+        access: proxy
