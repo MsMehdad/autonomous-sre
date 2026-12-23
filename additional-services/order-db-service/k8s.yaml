@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-db-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: order-db-service
+  template:
+    metadata:
+      labels:
+        app: order-db-service
+    spec:
+      containers:
+        - name: order-db-service
+          image: order-db-service:0.1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          env:
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: POSTGRES_PASSWORD
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: order-db-service
+spec:
+  selector:
+    app: order-db-service
+  ports:
+    - port: 8000

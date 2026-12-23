@@ -1,0 +1,12 @@
+serverFiles:
+  alerting_rules.yml:
+    groups:
+      - name: boutique
+        rules:
+          - alert: ServiceIndisponible
+            expr: kube_deployment_status_replicas_available{namespace="default", deployment!="loadgenerator"} == 0
+            for: 1m
+            labels:
+              severity: critical
+            annotations:
+              summary: "Le service {{ $labels.deployment }} est indisponible"
