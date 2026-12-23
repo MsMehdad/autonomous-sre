@@ -1,0 +1,1 @@
+{"spec":{"template":{"spec":{"containers":[{"name":"server","livenessProbe":{"initialDelaySeconds":30,"timeoutSeconds":5,"periodSeconds":10,"failureThreshold":6},"readinessProbe":{"initialDelaySeconds":10,"timeoutSeconds":5,"periodSeconds":10,"failureThreshold":3}}]}}}}
