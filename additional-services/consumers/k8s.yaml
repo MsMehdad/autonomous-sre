@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notification-consumer
+spec:
+  selector:
+    matchLabels: { app: notification-consumer }
+  template:
+    metadata:
+      labels: { app: notification-consumer }
+    spec:
+      containers:
+        - name: consumer
+          image: consumer:0.1
+          imagePullPolicy: Never
+          env:
+            - { name: ROLE, value: notification }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inventory-consumer
+spec:
+  selector:
+    matchLabels: { app: inventory-consumer }
+  template:
+    metadata:
+      labels: { app: inventory-consumer }
+    spec:
+      containers:
+        - name: consumer
+          image: consumer:0.1
+          imagePullPolicy: Never
+          env:
+            - { name: ROLE, value: inventory }
