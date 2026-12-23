@@ -2,3 +2,6 @@
 *.tar
 /kubectl
 /microservices-demo-temp/
+
+.venv/
+__pycache__/
