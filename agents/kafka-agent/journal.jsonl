@@ -1,0 +1,5 @@
+{"agent": "kafka-agent", "incident": true, "observation": "LAG=0 sur le groupe inventory,arrete=True", "cause_probable": "inventory-consumerarrete", "action_proposee": "relancer inventory-consumer", "confiance": 0.9, "heure": "2026-12-23T23:31:38"}
+{"agent": "kafka", "decision": "acceptée", "deploiement": "inventory-consumer", "retabli": true, "heure": "2026-12-23T23:32:23"}
+{"agent": "kafka-agent", "incident": false, "observation": "LAG=0 sur le groupe notification,arrete=False", "cause_probable": null, "action_proposee": null, "confiance": 0.9, "heure": "2026-12-23T23:32:27"}
+{"agent": "kafka-agent", "incident": false, "observation": "LAG=0 sur le groupe inventory,arrete=False", "cause_probable": null, "action_proposee": null, "confiance": 0.9, "heure": "2026-12-23T23:34:03"}
+{"agent": "kafka-agent", "incident": false, "observation": "LAG=0 sur le groupe notification,arrete=False", "cause_probable": null, "action_proposee": null, "confiance": 0.9, "heure": "2026-12-23T23:34:07"}

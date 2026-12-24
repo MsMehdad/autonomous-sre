@@ -1,0 +1,3 @@
+{"agent": "database-agent", "incident": false, "observation": "1 connexion(s), 0 requete(s) lente(s)", "cause_probable": null, "action_proposee": null, "confiance": 0.9, "heure": "2026-12-24T11:10:21"}
+{"agent": "database-agent", "incident": true, "observation": "PostgreSQL a 0 replica", "cause_probable": "postgres arrête", "action_proposee": "relancer postgres", "confiance": 0.9, "heure": "2026-12-24T11:10:47"}
+{"agent": "database", "decision": "acceptée", "retabli": true, "heure": "2026-12-24T11:11:06"}

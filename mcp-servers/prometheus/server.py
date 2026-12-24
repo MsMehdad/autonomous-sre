@@ -1,6 +1,6 @@
 
 import os 
-import httpx
+import httpx #Elle permet d'envoyer des requêtes HTTP vers Prometheus pour récupérer les métriques.
 from mcp.server.fastmcp import FastMCP
 
 Prometheus=os.getenv("PROMETHEUS_URL", "http://localhost:9090")
