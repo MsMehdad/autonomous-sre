@@ -29,11 +29,11 @@ async def check_loki_health() -> dict:
     
 # outil2 concerne a recupere les logs avec logQL
 @mcp.tool()
-async def query_logs(query:str,limit:int=20) ->dict:
+async def query_logs(query:str,limit:int=20,minutes:int=60) ->dict:
     """excute une requete logQL sur loki pour recuperer les logs
     """
     end=time.time_ns()
-    start=end-3600*1_000_000_000 #derniere heure
+    start=end-minutes*60*1_000_000_000 #les dernieres minutes demandees (60 par defaut)
     async with httpx.AsyncClient(timeout=10.0) as client:
         response=await client.get(f"{Loki_URL}/loki/api/v1/query_range",params={"query":query,"start":start,"end":end,"direction":"backward","limit":limit})
         response.raise_for_status()

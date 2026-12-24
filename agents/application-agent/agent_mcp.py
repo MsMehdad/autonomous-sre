@@ -6,7 +6,7 @@ Rôle :
 
 Fonctionnement :
     1. Se connecter au serveur MCP Loki.
-    2. Observer les logs d'erreurs de la dernière heure.
+    2. Observer les logs d'erreurs des dernières minutes (5 par défaut).
     3. Détecter les services qui dépassent le seuil d'erreurs.
     4. Analyser les observations et identifier une cause probable.
     5. Proposer une action de remédiation.
@@ -42,6 +42,7 @@ SERVER = StdioServerParameters(
 )
 SEUIL = int(os.getenv("SEUIL_ERREURS", "5"))
 LIMITE = 5000
+FENETRE = int(os.getenv("FENETRE_MINUTES", "5"))  # durée des logs analysés
 
 # Requêtes LogQL
 LOGS = '{pod=~".+",pod!~"(loadgenerator|kafka|postgres|redis-cart).*"}'
@@ -54,7 +55,7 @@ ERREURS = LOGS + FILTRE
 
 async def ask(session, logql, limit=LIMITE):
     """Envoie une requête LogQL au serveur MCP et retourne le résultat."""
-    result = await session.call_tool("query_logs", arguments={"query": logql, "limit": limit})
+    result = await session.call_tool("query_logs", arguments={"query": logql, "limit": limit, "minutes": FENETRE})
     if result.isError:
         raise RuntimeError(result.content[0].text)
     return json.loads(result.content[0].text)
@@ -142,7 +143,7 @@ async def anciens_pods(session, name):
 async def verify(session, name, avant):
     """Juge uniquement les logs des nouveaux pods.
 
-    Les erreurs des anciens pods restent dans Loki pendant une heure.
+    Les erreurs des anciens pods restent dans la fenêtre pendant quelques minutes.
     Retourne True, False ou None (impossible de conclure).
     """
     await asyncio.sleep(60)  # laisser les nouveaux logs arriver dans Loki
