@@ -124,7 +124,7 @@ async def analyse(session):
         message["observation"] = str(error)
         return message
 
-    message["incident"] = bool(deployments or pods)
+    message["incident"] = bool(deployments or pods) or any(" à " in a for a in alertes)
     message["observation"] = (
         f"deployments={deployments}, pods_non_prets={pods}, "
         f"redemarrages_10min={redemarrages}, alertes={alertes}"

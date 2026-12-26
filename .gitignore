@@ -6,3 +6,12 @@ journal.jsonl
 __pycache__/
 journal.jsonl
 .venv*/
+
+.venv/
+__pycache__/
+logs/
+.env
+journal.jsonl
+trust/scores.json
+evaluation/scores_avant.json
+chaos-engine/pannes.json

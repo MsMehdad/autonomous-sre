@@ -6,7 +6,9 @@
 
 L'objectif est de développer un système capable de surveiller une application, détecter automatiquement les incidents, analyser leurs causes et proposer ou exécuter des actions correctives avec un minimum d'intervention humaine.
 
-Le projet utilise **Google Online Boutique** comme application distribuée de démonstration. Cette application constitue l'environnement sur lequel seront développés et testés les mécanismes de supervision, de détection d'anomalies et de remédiation automatique.
+Le projet utilise **Google Online Boutique** comme application distribuée de démonstration. Cette application constitue l'environnement sur lequel sont développés et testés les mécanismes de supervision, de détection d'anomalies et de remédiation automatique.
+
+Projet de module Systèmes Multi-Agents (IDSCC5, ENSAO).
 
 ### Objectifs principaux
 
@@ -22,6 +24,13 @@ Le projet utilise **Google Online Boutique** comme application distribuée de d�
 ---
 
 ## 2. Architecture générale
+
+```text
+chaos-engine -> application sur Kubernetes -> Prometheus, Loki, Kafka, PostgreSQL
+             -> serveurs MCP -> 6 agents -> A2A -> Coordinator
+             -> accord humain (si risque élevé) -> remédiation
+             -> vérification -> journal et score de confiance
+```
 
 Le projet est organisé autour de plusieurs composants :
 
@@ -40,35 +49,39 @@ autonomous-sre/
 │   ├── kafka/
 │   └── redis/
 │
-├── monitoring/                   # Supervision et observabilité
+├── monitoring/                  # Supervision et observabilité
 │   ├── prometheus/
 │   ├── grafana/
 │   ├── loki/
 │   └── alloy/
 │
-├── agents/                       # Agents intelligents
+├── agents/                      # Agents intelligents
 │   ├── application-agent/
 │   ├── database-agent/
 │   ├── network-agent/
 │   ├── infrastructure-agent/
 │   ├── kafka-agent/
-│   └── security-agent/
-│   └── coordinator/
+│   ├── security-agent/
+│   ├── coordinator/             # agent_coordinator.py
+│   └── centralise/              # agent_centralise.py (comparaison)
 │
-├── communication/                # Communication entre agents
-│   ├── a2a/
+├── communication/               # Communication entre agents
+│   ├── a2a/                     # client.py, server.py
 │   └── messages/
 │
-├── mcp-servers/                  # Serveurs MCP
+├── mcp-servers/                 # Serveurs MCP
 │   ├── prometheus/
 │   ├── loki/
-│   ├── kubernetes/
-│   └── kafka/
+│   ├── kafka/
+│   ├── network/
+│   ├── database/
+│   └── security/
 │
-├── chaos-engine/                 # Simulation de pannes
-├── remediation/                  # Actions correctives
-├── trust/                        # Sécurité et confiance
-├── evaluation/                   # Évaluation des résultats
+├── chaos-engine/                # Simulation de pannes (chaos.py)
+├── remediation/                 # Actions correctives
+├── trust/                       # Score de fiabilité des agents (trust.py)
+├── evaluation/                  # Évaluation des résultats (evaluation.py)
+├── demarrer.py                  # Lance les accès, les agents et le Coordinator
 │
 ├── README.md
 ├── CONTRIBUTING.md
@@ -76,6 +89,8 @@ autonomous-sre/
 ├── .editorconfig
 └── .env.example
 ```
+
+La remédiation est actuellement réalisée par le Coordinator.
 
 ---
 
@@ -107,46 +122,68 @@ https://github.com/GoogleCloudPlatform/microservices-demo
 
 ---
 
-## 4. Services complémentaires prévus
+## 4. Services complémentaires
 
-Le projet prévoit également plusieurs services supplémentaires pour enrichir l'environnement de démonstration :
+Plusieurs services supplémentaires enrichissent l'environnement de démonstration :
 
 | Service | Rôle |
 |---|---|
 | Order DB Service | Gestion et stockage des commandes |
 | Notification Consumer | Consommation des événements et notifications |
 | Inventory Consumer | Gestion des événements liés au stock |
-| PostgreSQL | Base de données relationnelle |
+| PostgreSQL | Base de données relationnelle (volume persistant `postgres-data`) |
 | Kafka | Communication événementielle |
 | Redis | Cache et stockage temporaire |
-
-Ces composants sont prévus dans l'architecture du projet et seront intégrés progressivement.
 
 ---
 
 ## 5. Agents intelligents
 
-Le système repose sur plusieurs agents spécialisés. Chaque agent est responsable d'un domaine précis.
+Le système repose sur plusieurs agents spécialisés. Chaque agent est responsable d'un domaine précis et ne voit qu'une partie du système (observabilité partielle).
 
-| Agent | Responsabilité |
-|---|---|
-| Application Agent | Surveiller les microservices et détecter les erreurs applicatives |
-| Database Agent | Analyser les performances et les problèmes des bases de données |
-| Network Agent | Détecter les problèmes de communication réseau |
-| Infrastructure Agent | Surveiller Kubernetes, les pods et les ressources système |
-| Kafka Agent | Surveiller les brokers, les topics et les consommateurs Kafka |
-| Security Agent | Détecter les problèmes et événements liés à la sécurité |
-| Coordinator Agent | Coordonner les agents, centraliser leurs analyses et organiser la réponse aux incidents |
+| Agent | Responsabilité | Port |
+|---|---|---|
+| Infrastructure Agent | Deployments, pods, redémarrages, mémoire et CPU | 8001 |
+| Application Agent | Erreurs applicatives dans les logs | 8002 |
+| Kafka Agent | État des consommateurs Kafka et retard (lag) | 8003 |
+| Network Agent | Services sans adresse, DNS, pertes et erreurs réseau | 8004 |
+| Security Agent | Événements de sécurité (mots de passe refusés) | 8005 |
+| Database Agent | État de PostgreSQL, connexions et requêtes lentes | 8006 |
+| Coordinator Agent | Corréler les analyses et organiser la réponse aux incidents | |
+
+Les agents utilisent des règles déterministes, sans LLM.
+
+### Communication
+
+- **MCP** relie un agent à ses outils et à ses données.
+- **A2A** (version simplifiée, JSON-RPC sur HTTP) relie le Coordinator aux agents. Chaque agent publie une Agent Card.
 
 ### Fonctionnement général
 
 1. Les outils de monitoring collectent les métriques et les logs.
 2. Les agents analysent les informations de leur domaine.
 3. Le Coordinator Agent centralise les résultats.
-4. Une anomalie ou un incident est identifié.
-5. Le système propose une action corrective.
-6. Le module de remédiation exécute les actions autorisées.
-7. Le système vérifie si le problème est résolu.
+4. Il attribue une probabilité à chaque hypothèse de cause.
+5. Il vérifie les hypothèses dans Kubernetes et met les probabilités à jour.
+6. Le système propose une action corrective.
+7. Une action à faible risque est exécutée automatiquement, une action à risque élevé demande un accord humain.
+8. Le système vérifie si le problème est résolu et propose d'annuler l'action en cas d'échec.
+
+### Actions correctives
+
+| Constat | Action | Risque |
+|---|---|---|
+| Service à 0 réplique | `kubectl scale` à 1 | Faible |
+| Service qui vise les mauvais pods | Correction du sélecteur | Faible |
+| Pods en échec (version ou configuration) | `kubectl rollout undo` | Élevé |
+| Pods pas encore prêts, sans échec | Aucune action | |
+
+### Confiance
+
+Chaque accusation d'un agent est contrôlée dans Kubernetes.
+
+- Fiabilité = (accusations justes + 1) / (accusations + 2).
+- Poids d'un avis = confiance annoncée x fiabilité.
 
 ---
 
@@ -154,6 +191,7 @@ Le système repose sur plusieurs agents spécialisés. Chaque agent est responsa
 
 | Technologie | Utilisation |
 |---|---|
+| Python | Agents, Coordinator, chaos engine et évaluation |
 | Docker | Conteneurisation |
 | Kubernetes | Orchestration des conteneurs |
 | Docker Desktop | Environnement local de développement |
@@ -187,6 +225,7 @@ Installer les outils suivants :
 - Skaffold.
 - Git.
 - Un compte GitHub.
+- Python 3.
 
 Vérifier les installations :
 
@@ -195,6 +234,7 @@ docker --version
 kubectl version --client
 skaffold version
 git --version
+python --version
 ```
 
 ## 7.2. Récupération du projet
@@ -312,9 +352,82 @@ Ctrl + C
 
 Cela arrête uniquement le port-forward, pas les services Kubernetes.
 
+## 7.8. Environnement Python
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
 ---
 
-# 8. Vérification et dépannage
+# 8. Utilisation
+
+Toutes les commandes se lancent depuis la racine du projet, avec le `.venv` activé.
+
+## 8.1. Lancer le système
+
+```powershell
+python demarrer.py
+```
+
+Le script ouvre les accès à Prometheus (port 9090) et Loki (port 3100), démarre les six agents, lance le Coordinator puis arrête ce qu'il a démarré. Les sorties des agents sont dans `logs/`.
+
+## 8.2. Injecter une panne
+
+```powershell
+python chaos-engine/chaos.py liste
+python chaos-engine/chaos.py arret emailservice
+python chaos-engine/chaos.py memoire recommendationservice
+python chaos-engine/chaos.py version currencyservice
+python chaos-engine/chaos.py reseau cartservice
+python chaos-engine/chaos.py restaurer
+```
+
+| Type | Effet |
+|---|---|
+| `arret` | Le deployment passe à 0 réplique |
+| `memoire` | Limite mémoire réduite à 8 Mi |
+| `version` | Image inexistante |
+| `reseau` | Le Service ne trouve plus ses pods |
+
+Toujours terminer par `restaurer`.
+
+## 8.3. Scénario complet
+
+```powershell
+python chaos-engine/chaos.py version currencyservice
+Start-Sleep -Seconds 90
+python demarrer.py
+python chaos-engine/chaos.py restaurer
+```
+
+L'attente laisse à Prometheus le temps de voir la panne.
+
+## 8.4. Simuler un agent peu fiable
+
+```powershell
+$env:MENTEUR="network"
+$env:MENTEUR_MODE="fausse"
+python demarrer.py
+Remove-Item Env:MENTEUR, Env:MENTEUR_MODE
+```
+
+`fausse` invente une panne, `cache` affirme que tout va bien.
+
+## 8.5. Évaluation
+
+```powershell
+python evaluation/evaluation.py --essais 2
+python evaluation/evaluation.py --essais 2 --centralise
+```
+
+Sept cas (sans panne, `arret`, `memoire`, `version`, `reseau`, arrêt de `inventory-consumer`, arrêt de `postgres`) et quatre configurations (centralisé, multi-agents, menteur qui invente, menteur qui cache). Les résultats sont des fichiers CSV dans `evaluation/`. Pendant l'évaluation, l'accord humain est simulé et toujours positif.
+
+---
+
+# 9. Vérification et dépannage
 
 ### Vérifier les pods
 
@@ -361,13 +474,13 @@ kubectl get deployments
 kubectl rollout status deployment/<NOM_DU_DEPLOIEMENT>
 ```
 
+### Après un redémarrage du cluster
+
+Attendre que tous les pods soient prêts, sans nouveaux redémarrages, avant de lancer un test.
+
 ---
 
-# 9. État actuel du projet
-
-La première étape consiste à mettre en place l'application de démonstration et son environnement Kubernetes.
-
-État de l'environnement lors de la rédaction :
+# 10. État actuel du projet
 
 - [x] Création du dépôt GitHub privé.
 - [x] Création des branches `main` et `develop`.
@@ -380,24 +493,33 @@ La première étape consiste à mettre en place l'application de démonstration 
 - [x] Déploiement des microservices Online Boutique.
 - [x] Vérification des pods Kubernetes.
 - [x] Accès à la boutique via `http://localhost:8080`.
+- [x] Collecte des métriques avec Prometheus et des logs avec Loki.
+- [x] Grafana, avec les sources de données Prometheus et Loki.
+- [x] Serveurs MCP et six agents spécialisés.
+- [x] Communication A2A.
+- [x] Coordinator : hypothèses, diagnostic, remédiation, vérification, annulation.
+- [x] Score de confiance et agent peu fiable.
+- [x] Chaos engine.
+- [x] Agent centralisé.
+- [x] Tests sur le cluster.
+- [ ] Évaluation finale.
 
 ### Prochaines étapes
 
-1. Mettre en place Prometheus pour collecter les métriques.
-2. Configurer Grafana pour visualiser les métriques.
-3. Intégrer Loki et Alloy pour la collecte des logs.
-4. Développer les serveurs MCP.
-5. Développer les agents intelligents spécialisés.
-6. Mettre en place la communication entre agents avec A2A.
-7. Développer le Coordinator Agent.
-8. Implémenter le moteur de détection d'incidents.
-9. Développer le moteur de remédiation automatique.
-10. Tester le système avec des scénarios de chaos engineering.
-11. Évaluer la fiabilité et les performances du système.
+1. Lancer l'évaluation finale avec deux essais par scénario.
+2. Analyser les résultats (tableaux et graphiques).
+3. Rédiger le rapport et préparer la présentation.
+
+### Limites connues
+
+- La vérification porte sur les services mis en cause par les agents : une panne que seul un agent menteur peut voir n'est pas détectée.
+- La panne Kafka testée est l'arrêt d'un consommateur, pas du broker.
+- Les probabilités reposent sur des valeurs choisies (cause inconnue 0,1, vérification 0,95 ou 0,05).
+- L'agent centralisé réutilise les règles d'analyse des agents.
 
 ---
 
-# 10. Contribution
+# 11. Contribution
 
 Le projet est organisé autour de la branche principale `main` et de la branche de développement `develop`.
 
@@ -426,7 +548,7 @@ Les modifications peuvent ensuite être proposées dans une Pull Request vers `d
 
 ---
 
-## 11. Licence et références
+## 12. Licence et références
 
 - Application de démonstration : [GoogleCloudPlatform/microservices-demo](https://github.com/GoogleCloudPlatform/microservices-demo)
 - Docker : https://docs.docker.com/

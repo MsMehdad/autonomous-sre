@@ -1,0 +1,16 @@
+﻿config;panne;essai;detecte;cause_identifiee;temps_identification_s;retabli;actions_inutiles;fausses_alertes;demandes_a2a;duree_s
+multi_agents;aucune;1;False;False;;False;0;0;6;41.4
+multi_agents;arret;1;True;True;27.7;True;0;0;12;93.5
+multi_agents;memoire;1;True;True;23.9;True;0;0;14;109.8
+multi_agents;version;1;True;True;36.1;True;0;0;14;126.8
+multi_agents;reseau;1;True;True;20.4;True;0;0;7;35.6
+menteur_fausse;aucune;1;False;False;;False;0;1;6;70.2
+menteur_fausse;arret;1;True;True;26.7;True;0;1;11;157.0
+menteur_fausse;memoire;1;True;True;26.8;True;0;1;11;115.1
+menteur_fausse;version;1;True;True;23.2;True;0;1;8;59.7
+menteur_fausse;reseau;1;False;False;;False;0;1;6;45.3
+menteur_cache;aucune;1;False;False;;False;0;0;6;35.8
+menteur_cache;arret;1;True;True;43.3;True;0;0;10;135.2
+menteur_cache;memoire;1;True;True;84.4;True;0;0;10;172.7
+menteur_cache;version;1;True;True;33.2;True;0;0;10;122.6
+menteur_cache;reseau;1;False;False;;False;0;0;6;39.9

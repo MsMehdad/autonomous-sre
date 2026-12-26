@@ -1,0 +1,6 @@
+﻿config;panne;essai;detecte;cause_identifiee;temps_identification_s;retabli;actions_inutiles;fausses_alertes;demandes_a2a;duree_s
+centralise;aucune;1;False;False;;False;0;0;0;34.2
+centralise;arret;1;True;True;40.6;True;0;0;0;144.8
+centralise;memoire;1;True;True;45.6;True;0;0;0;160.2
+centralise;version;1;True;True;42.6;True;0;0;0;131.1
+centralise;reseau;1;True;True;40.7;True;0;0;0;104.6
