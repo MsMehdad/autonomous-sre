@@ -1,0 +1,6 @@
+{
+  "application": 0.337,
+  "database": 0.838,
+  "infrastructure": 0.882,
+  "kafka": 0.82
+}

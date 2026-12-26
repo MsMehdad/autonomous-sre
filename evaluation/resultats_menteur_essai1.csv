@@ -1,0 +1,9 @@
+﻿panne;heure;detectee;bonne_cause_en_premier;secondes_detection;reparee;secondes_reparation;actions_inutiles;messages_a2a
+postgres;2026-12-26T17:04:54;True;False;45;True;66;0;24
+kafka-consumer;2026-12-26T17:07:32;False;;;False;;0;0
+panier;2026-12-26T17:09:05;True;False;233;False;;1;204
+reseau;2026-12-26T17:20:31;True;False;29;True;101;0;60
+postgres;2026-12-26T17:23:44;True;True;43;True;83;0;36
+kafka-consumer;2026-12-26T17:29:40;True;True;30;True;87;0;48
+panier;2026-12-26T17:32:38;True;True;30;False;;0;156
+reseau;2026-12-26T17:38:39;True;False;29;True;84;0;48

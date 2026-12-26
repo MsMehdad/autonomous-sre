@@ -91,6 +91,7 @@ async def analyse(session):
         # le Network Agent ne voit pas les pods : la cause revient au Coordinator
         message["cause_probable"] = f"inconnue, verifier les pods de : {', '.join(sans_adresse)}"
         message["confiance"] = 0.4
+        message["action_proposee"] = f"corriger le service {sans_adresse[0]}"
     return message
 
 
@@ -125,7 +126,7 @@ async def main():
             record(message)
             print(json.dumps(message, indent=2, ensure_ascii=False))
 
-            if not message["action_proposee"]:
+            if message["action_proposee"] != "redemarrer CoreDNS":
                 return
 
             # accord humain avant toute reparation

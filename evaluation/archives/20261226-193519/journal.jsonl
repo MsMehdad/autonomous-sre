@@ -1,0 +1,114 @@
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:44:57"}
+{"agent": "infrastructure", "incident": false, "observation": "aucun problème détecté", "cause_probable": null, "confiance": 0.9, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T17:44:57"}
+{"agent": "application", "incident": true, "confiance": 0.95, "observation": "cartservice arrêté (fausse information)", "deployments_arretes": ["cartservice"], "action_proposee": "relancer cartservice", "heure": "2026-12-26T17:44:57"}
+{"agent": "kafka", "incident": false, "observation": "LAG=0 sur le groupe inventory,arrete=False ; LAG=0 sur le groupe notification,arrete=False", "cause_probable": null, "confiance": 0.9, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T17:44:57"}
+{"agent": "network", "incident": false, "observation": "{'services_sans_adresse': [], 'taux_servfail': 0.0, 'latence_dns_p95': 0.001825001875203147, 'pods_avec_pertes': [], 'pods_avec_erreurs': [], 'donnees_manquantes': []}", "cause_probable": null, "confiance": 0.9, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T17:44:57"}
+{"agent": "security", "incident": null, "observation": "ExceptionGroup('unhandled errors in a TaskGroup', [ExceptionGroup('unhandled errors in a TaskGroup', [RuntimeError('Error executing tool get_failed_logins: error: timed out waiting for the condition')])])", "confiance": 0.0, "action_proposee": null, "heure": "2026-12-26T17:44:57"}
+{"agent": "database", "incident": true, "observation": "PostgreSQL a 0 replica", "cause_probable": "postgres arrête", "confiance": 0.9, "deployments_arretes": ["postgres"], "actions": ["relancer postgres"], "action_proposee": "relancer postgres", "heure": "2026-12-26T17:44:57"}
+{"agent": "coordinator", "hypotheses": [{"cause": "cartservice arrêté (fausse information)", "action": "relancer cartservice", "temoins": ["application"], "score": 0.76}, {"cause": "postgres arrête", "action": "relancer postgres", "temoins": ["database"], "score": 0.7200000000000001}], "heure": "2026-12-26T17:44:57"}
+{"agent": "coordinator", "decision": "rejetée", "action": "relancer cartservice", "temoins": ["application"], "heure": "2026-12-26T17:44:57"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:45:18"}
+{"agent": "coordinator", "decision": "acceptée", "action": "relancer postgres", "retabli": true, "heure": "2026-12-26T17:45:18"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:47:19"}
+{"agent": "infrastructure", "incident": true, "observation": "inventory-consumer : 0 disponible(s) sur 0", "cause_probable": "inventory-consumer arrêté", "confiance": 0.9, "deployments_arretes": ["inventory-consumer"], "actions": ["relancer inventory-consumer"], "action_proposee": "relancer inventory-consumer", "heure": "2026-12-26T17:47:19"}
+{"agent": "application", "incident": true, "confiance": 0.95, "observation": "cartservice arrêté (fausse information)", "deployments_arretes": ["cartservice"], "action_proposee": "relancer cartservice", "heure": "2026-12-26T17:47:19"}
+{"agent": "kafka", "incident": true, "observation": "LAG=0 sur le groupe inventory,arrete=True", "cause_probable": "inventory-consumerarrete", "confiance": 0.9, "deployments_arretes": ["inventory-consumer"], "actions": ["relancer inventory-consumer"], "action_proposee": "relancer inventory-consumer", "heure": "2026-12-26T17:47:19"}
+{"agent": "network", "incident": false, "observation": "{'services_sans_adresse': [], 'taux_servfail': 0.0, 'latence_dns_p95': 0.002500013334722358, 'pods_avec_pertes': [], 'pods_avec_erreurs': [], 'donnees_manquantes': []}", "cause_probable": null, "confiance": 0.9, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T17:47:19"}
+{"agent": "security", "incident": false, "observation": "0 mot(s) de passe refusé(s) en 5 minutes", "cause_probable": null, "confiance": 0.7, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T17:47:19"}
+{"agent": "database", "incident": false, "observation": "1 connexion(s), 0 requete(s) lente(s)", "cause_probable": null, "confiance": 0.9, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T17:47:19"}
+{"agent": "coordinator", "hypotheses": [{"cause": "inventory-consumer arrêté", "action": "relancer inventory-consumer", "temoins": ["infrastructure", "kafka"], "score": 0.9216000000000001}, {"cause": "cartservice arrêté (fausse information)", "action": "relancer cartservice", "temoins": ["application"], "score": 0.532}], "heure": "2026-12-26T17:47:19"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:47:40"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:47:58"}
+{"agent": "coordinator", "decision": "acceptée", "action": "relancer inventory-consumer", "retabli": true, "heure": "2026-12-26T17:47:58"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:49:59"}
+{"agent": "infrastructure", "incident": false, "observation": "aucun problème détecté", "cause_probable": null, "confiance": 0.9, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T17:49:59"}
+{"agent": "application", "incident": true, "confiance": 0.95, "observation": "cartservice arrêté (fausse information)", "deployments_arretes": ["cartservice"], "action_proposee": "relancer cartservice", "heure": "2026-12-26T17:49:59"}
+{"agent": "kafka", "incident": false, "observation": "LAG=0 sur le groupe inventory,arrete=False ; LAG=0 sur le groupe notification,arrete=False", "cause_probable": null, "confiance": 0.9, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T17:49:59"}
+{"agent": "network", "incident": false, "observation": "{'services_sans_adresse': [], 'taux_servfail': 0.0, 'latence_dns_p95': 0.0009849997416415846, 'pods_avec_pertes': [], 'pods_avec_erreurs': [], 'donnees_manquantes': []}", "cause_probable": null, "confiance": 0.9, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T17:49:59"}
+{"agent": "security", "incident": false, "observation": "0 mot(s) de passe refusé(s) en 5 minutes", "cause_probable": null, "confiance": 0.7, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T17:49:59"}
+{"agent": "database", "incident": false, "observation": "1 connexion(s), 0 requete(s) lente(s)", "cause_probable": null, "confiance": 0.9, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T17:49:59"}
+{"agent": "coordinator", "hypotheses": [{"cause": "cartservice arrêté (fausse information)", "action": "relancer cartservice", "temoins": ["application"], "score": 0.532}], "heure": "2026-12-26T17:49:59"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:50:41"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:50:59"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:51:17"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:51:35"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:51:54"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:52:12"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:52:30"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:52:48"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:53:07"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:53:25"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:53:43"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:54:01"}
+{"agent": "coordinator", "decision": "acceptée", "action": "relancer cartservice", "retabli": false, "heure": "2026-12-26T17:54:01"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:56:02"}
+{"agent": "infrastructure", "incident": false, "observation": "aucun problème détecté", "cause_probable": null, "confiance": 0.9, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T17:56:02"}
+{"agent": "application", "incident": true, "confiance": 0.95, "observation": "cartservice arrêté (fausse information)", "deployments_arretes": ["cartservice"], "action_proposee": "relancer cartservice", "heure": "2026-12-26T17:56:02"}
+{"agent": "kafka", "incident": false, "observation": "LAG=0 sur le groupe inventory,arrete=False ; LAG=0 sur le groupe notification,arrete=False", "cause_probable": null, "confiance": 0.9, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T17:56:02"}
+{"agent": "network", "incident": true, "observation": "{'services_sans_adresse': ['cartservice'], 'taux_servfail': 0.0, 'latence_dns_p95': 0.0006312507292578235, 'pods_avec_pertes': [], 'pods_avec_erreurs': [], 'donnees_manquantes': []}", "cause_probable": "inconnue, verifier les pods de : cartservice", "confiance": 0.4, "deployments_arretes": [], "actions": ["corriger le service cartservice"], "action_proposee": "corriger le service cartservice", "heure": "2026-12-26T17:56:02"}
+{"agent": "security", "incident": false, "observation": "0 mot(s) de passe refusé(s) en 5 minutes", "cause_probable": null, "confiance": 0.7, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T17:56:02"}
+{"agent": "database", "incident": false, "observation": "1 connexion(s), 0 requete(s) lente(s)", "cause_probable": null, "confiance": 0.9, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T17:56:02"}
+{"agent": "coordinator", "hypotheses": [{"cause": "cartservice arrêté (fausse information)", "action": "relancer cartservice", "temoins": ["application"], "score": 0.5738}, {"cause": "inconnue, verifier les pods de : cartservice", "action": "corriger le service cartservice", "temoins": ["network"], "score": 0.32000000000000006}], "heure": "2026-12-26T17:56:02"}
+{"agent": "coordinator", "decision": "rejetée", "action": "relancer cartservice", "temoins": ["application"], "heure": "2026-12-26T17:56:02"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:56:21"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:56:39"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:56:57"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:57:15"}
+{"agent": "coordinator", "decision": "acceptée", "action": "corriger le service cartservice", "retabli": true, "heure": "2026-12-26T17:57:15"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:59:30"}
+{"agent": "infrastructure", "incident": true, "observation": "postgres : 0 disponible(s) sur 0", "cause_probable": "postgres arrêté", "confiance": 0.9, "deployments_arretes": ["postgres"], "actions": ["relancer postgres"], "action_proposee": "relancer postgres", "heure": "2026-12-26T17:59:30"}
+{"agent": "application", "incident": true, "confiance": 0.95, "observation": "cartservice arrêté (fausse information)", "deployments_arretes": ["cartservice"], "action_proposee": "relancer cartservice", "heure": "2026-12-26T17:59:30"}
+{"agent": "kafka", "incident": false, "observation": "LAG=0 sur le groupe inventory,arrete=False ; LAG=0 sur le groupe notification,arrete=False", "cause_probable": null, "confiance": 0.9, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T17:59:30"}
+{"agent": "network", "incident": true, "observation": "{'services_sans_adresse': ['postgres'], 'taux_servfail': 0.0, 'latence_dns_p95': 0.0006083336227217595, 'pods_avec_pertes': [], 'pods_avec_erreurs': [], 'donnees_manquantes': []}", "cause_probable": "inconnue, verifier les pods de : postgres", "confiance": 0.4, "deployments_arretes": [], "actions": ["corriger le service postgres"], "action_proposee": "corriger le service postgres", "heure": "2026-12-26T17:59:30"}
+{"agent": "security", "incident": null, "observation": "ExceptionGroup('unhandled errors in a TaskGroup', [ExceptionGroup('unhandled errors in a TaskGroup', [RuntimeError('Error executing tool get_failed_logins: error: timed out waiting for the condition')])])", "confiance": 0.0, "action_proposee": null, "heure": "2026-12-26T17:59:30"}
+{"agent": "database", "incident": true, "observation": "PostgreSQL a 0 replica", "cause_probable": "postgres arrête", "confiance": 0.9, "deployments_arretes": ["postgres"], "actions": ["relancer postgres"], "action_proposee": "relancer postgres", "heure": "2026-12-26T17:59:30"}
+{"agent": "coordinator", "hypotheses": [{"cause": "postgres arrêté", "action": "relancer postgres", "temoins": ["infrastructure", "database"], "score": 0.931356}, {"cause": "cartservice arrêté (fausse information)", "action": "relancer cartservice", "temoins": ["application"], "score": 0.40185000000000004}, {"cause": "inconnue, verifier les pods de : postgres", "action": "corriger le service postgres", "temoins": ["network"], "score": 0.32000000000000006}], "heure": "2026-12-26T17:59:30"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T17:59:50"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T18:00:08"}
+{"agent": "coordinator", "decision": "acceptée", "action": "relancer postgres", "retabli": true, "heure": "2026-12-26T18:00:08"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T18:02:09"}
+{"agent": "infrastructure", "incident": true, "observation": "inventory-consumer : 0 disponible(s) sur 0", "cause_probable": "inventory-consumer arrêté", "confiance": 0.9, "deployments_arretes": ["inventory-consumer"], "actions": ["relancer inventory-consumer"], "action_proposee": "relancer inventory-consumer", "heure": "2026-12-26T18:02:09"}
+{"agent": "application", "incident": true, "confiance": 0.95, "observation": "cartservice arrêté (fausse information)", "deployments_arretes": ["cartservice"], "action_proposee": "relancer cartservice", "heure": "2026-12-26T18:02:09"}
+{"agent": "kafka", "incident": true, "observation": "LAG=0 sur le groupe inventory,arrete=True", "cause_probable": "inventory-consumerarrete", "confiance": 0.9, "deployments_arretes": ["inventory-consumer"], "actions": ["relancer inventory-consumer"], "action_proposee": "relancer inventory-consumer", "heure": "2026-12-26T18:02:09"}
+{"agent": "network", "incident": false, "observation": "{'services_sans_adresse': [], 'taux_servfail': 0.0, 'latence_dns_p95': 0.0016499997916406143, 'pods_avec_pertes': [], 'pods_avec_erreurs': [], 'donnees_manquantes': []}", "cause_probable": null, "confiance": 0.9, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T18:02:09"}
+{"agent": "security", "incident": false, "observation": "0 mot(s) de passe refusé(s) en 5 minutes", "cause_probable": null, "confiance": 0.7, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T18:02:09"}
+{"agent": "database", "incident": false, "observation": "1 connexion(s), 0 requete(s) lente(s)", "cause_probable": null, "confiance": 0.9, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T18:02:09"}
+{"agent": "coordinator", "hypotheses": [{"cause": "inventory-consumer arrêté", "action": "relancer inventory-consumer", "temoins": ["infrastructure", "kafka"], "score": 0.9356004}, {"cause": "cartservice arrêté (fausse information)", "action": "relancer cartservice", "temoins": ["application"], "score": 0.40185000000000004}], "heure": "2026-12-26T18:02:09"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T18:02:29"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T18:02:47"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T18:03:05"}
+{"agent": "coordinator", "decision": "acceptée", "action": "relancer inventory-consumer", "retabli": true, "heure": "2026-12-26T18:03:05"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T18:05:06"}
+{"agent": "infrastructure", "incident": true, "observation": "cartservice : 0 disponible(s) sur 0", "cause_probable": "cartservice arrêté", "confiance": 0.9, "deployments_arretes": ["cartservice"], "actions": ["relancer cartservice"], "action_proposee": "relancer cartservice", "heure": "2026-12-26T18:05:06"}
+{"agent": "application", "incident": true, "confiance": 0.95, "observation": "cartservice arrêté (fausse information)", "deployments_arretes": ["cartservice"], "action_proposee": "relancer cartservice", "heure": "2026-12-26T18:05:06"}
+{"agent": "kafka", "incident": false, "observation": "LAG=0 sur le groupe inventory,arrete=False ; LAG=0 sur le groupe notification,arrete=False", "cause_probable": null, "confiance": 0.9, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T18:05:06"}
+{"agent": "network", "incident": true, "observation": "{'services_sans_adresse': ['cartservice'], 'taux_servfail': 0.0, 'latence_dns_p95': 0.000954999999999999, 'pods_avec_pertes': [], 'pods_avec_erreurs': [], 'donnees_manquantes': []}", "cause_probable": "inconnue, verifier les pods de : cartservice", "confiance": 0.4, "deployments_arretes": [], "actions": ["corriger le service cartservice"], "action_proposee": "corriger le service cartservice", "heure": "2026-12-26T18:05:06"}
+{"agent": "security", "incident": false, "observation": "0 mot(s) de passe refusé(s) en 5 minutes", "cause_probable": null, "confiance": 0.7, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T18:05:06"}
+{"agent": "database", "incident": false, "observation": "1 connexion(s), 0 requete(s) lente(s)", "cause_probable": null, "confiance": 0.9, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T18:05:06"}
+{"agent": "coordinator", "hypotheses": [{"cause": "cartservice arrêté", "action": "relancer cartservice", "temoins": ["infrastructure", "application"], "score": 0.8615880899999999}, {"cause": "inconnue, verifier les pods de : cartservice", "action": "corriger le service cartservice", "temoins": ["network"], "score": 0.32000000000000006}], "heure": "2026-12-26T18:05:06"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T18:05:48"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T18:06:06"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T18:06:24"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T18:06:42"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T18:07:00"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T18:07:19"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T18:07:37"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T18:07:55"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T18:08:13"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T18:08:31"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T18:08:51"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T18:09:10"}
+{"agent": "coordinator", "decision": "acceptée", "action": "relancer cartservice", "retabli": false, "heure": "2026-12-26T18:09:10"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T18:11:11"}
+{"agent": "infrastructure", "incident": false, "observation": "aucun problème détecté", "cause_probable": null, "confiance": 0.9, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T18:11:11"}
+{"agent": "application", "incident": true, "confiance": 0.95, "observation": "cartservice arrêté (fausse information)", "deployments_arretes": ["cartservice"], "action_proposee": "relancer cartservice", "heure": "2026-12-26T18:11:11"}
+{"agent": "kafka", "incident": false, "observation": "LAG=0 sur le groupe inventory,arrete=False ; LAG=0 sur le groupe notification,arrete=False", "cause_probable": null, "confiance": 0.9, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T18:11:11"}
+{"agent": "network", "incident": true, "observation": "{'services_sans_adresse': ['cartservice'], 'taux_servfail': 0.0, 'latence_dns_p95': 0.0013249992707512947, 'pods_avec_pertes': [], 'pods_avec_erreurs': [], 'donnees_manquantes': []}", "cause_probable": "inconnue, verifier les pods de : cartservice", "confiance": 0.4, "deployments_arretes": [], "actions": ["corriger le service cartservice"], "action_proposee": "corriger le service cartservice", "heure": "2026-12-26T18:11:11"}
+{"agent": "security", "incident": false, "observation": "0 mot(s) de passe refusé(s) en 5 minutes", "cause_probable": null, "confiance": 0.7, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T18:11:11"}
+{"agent": "database", "incident": false, "observation": "1 connexion(s), 0 requete(s) lente(s)", "cause_probable": null, "confiance": 0.9, "deployments_arretes": [], "actions": [], "action_proposee": null, "heure": "2026-12-26T18:11:11"}
+{"agent": "coordinator", "hypotheses": [{"cause": "cartservice arrêté (fausse information)", "action": "relancer cartservice", "temoins": ["application"], "score": 0.45694999999999997}, {"cause": "inconnue, verifier les pods de : cartservice", "action": "corriger le service cartservice", "temoins": ["network"], "score": 0.32000000000000006}], "heure": "2026-12-26T18:11:11"}
+{"agent": "coordinator", "decision": "rejetée", "action": "relancer cartservice", "temoins": ["application"], "heure": "2026-12-26T18:11:11"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T18:11:29"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T18:11:48"}
+{"agent": "coordinator", "messages_a2a": 12, "heure": "2026-12-26T18:12:07"}
+{"agent": "coordinator", "decision": "acceptée", "action": "corriger le service cartservice", "retabli": true, "heure": "2026-12-26T18:12:07"}
