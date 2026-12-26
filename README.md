@@ -548,6 +548,14 @@ Les modifications peuvent ensuite être proposées dans une Pull Request vers `d
 
 ---
 
+## Tableau de bord Grafana
+
+1. Ouvrir l'accès : `kubectl port-forward -n monitoring svc/grafana 3000:80`
+2. Aller sur http://localhost:3000
+3. Dashboards, puis New, puis Import
+4. Charger `monitoring/grafana/dashboard-sre.json`
+
+
 ## 12. Licence et références
 
 - Application de démonstration : [GoogleCloudPlatform/microservices-demo](https://github.com/GoogleCloudPlatform/microservices-demo)
